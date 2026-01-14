@@ -12,6 +12,7 @@ router.post(
 
 router.post(
   "/login",
+  console.log(req.body); // ✅ works
   validate(userValidation.loginValidation),
   userController.login
 );
