@@ -53,6 +53,11 @@ export const signup = async (req, res) => {
 
 export const login = async (req, res) => {
   try {
+
+    if (!loginSchema || !loginSchema.validate) {
+      return res.status(500).json({ status: 1, message: "Validation schema not found" });
+    }
+
     const { error } = loginSchema.validate(req.body);
     if (error) return res.status(400).json({ status: 1, message: error.message });
 
